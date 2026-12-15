@@ -439,3 +439,21 @@ dialog.post-modal #dialog-content{flex:1 1 auto;min-height:0;overflow-y:auto;ove
 .chip{display:inline-flex;align-items:center;gap:.375rem}
 .tile strong .kind-icon{display:inline-block;margin-left:.375rem}
 .admin-menu .kind-icon,.row-help .kind-icon{margin-left:.125rem}
+
+/* ============ login portal ============ */
+.login-portal{display:flex;justify-content:center;padding-block:clamp(4px,3vw,40px)}
+.login-card{width:100%;max-width:440px;padding:24px 20px}
+@media(min-width:700px){.login-card{padding:32px 32px 28px}}
+.login-card h1{margin:0 0 12px;font-size:clamp(28px,6vw,36px)}
+.login-rule{display:block;width:44px;height:3px;margin-bottom:16px;background:linear-gradient(90deg,#fde68a,#eab308)}
+.login-intro{margin:0 0 24px;color:var(--soft)}
+.login-options{display:grid;gap:12px}
+.provider-btn{display:flex;align-items:center;gap:14px;box-sizing:border-box;width:100%;min-height:52px;padding:0 18px;border:1px solid var(--border);border-radius:10px;background:rgb(255 255 255 / .04);color:var(--text);font:700 15px/1.2 Inter,system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:border-color .15s,background-color .15s}
+.provider-btn:hover{border-color:rgb(250 204 21 / .7);background:rgb(250 204 21 / .08);color:var(--text)}
+.provider-btn:active{background:rgb(250 204 21 / .14)}
+.provider-btn svg{flex:none;width:24px;height:24px}
+.provider-btn span{flex:1;min-width:0;padding-right:24px;text-align:center;overflow-wrap:anywhere}
+.login-status:empty{display:none}
+.login-note{margin:16px 0 0;padding:10px 14px;border:1px solid rgb(250 204 21 / .35);border-radius:8px;background:rgb(250 204 21 / .06);color:var(--soft);font-size:14px;overflow-wrap:anywhere}
+.login-legal{margin:20px 0 0}
+.login-legal a{color:var(--soft)}
