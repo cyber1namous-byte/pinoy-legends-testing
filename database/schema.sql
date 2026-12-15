@@ -22,3 +22,9 @@ CREATE INDEX IF NOT EXISTS audit_time ON audit_log(created_at DESC,id DESC);
 -- Persistent, atomic cross-isolate rate limits. Only daily HMAC IP hashes, never raw IPs.
 CREATE TABLE IF NOT EXISTS rate_limits (key TEXT PRIMARY KEY, hits INTEGER NOT NULL DEFAULT 1, expires_at INTEGER NOT NULL);
 CREATE INDEX IF NOT EXISTS rate_expiry ON rate_limits(expires_at);
+
+-- Multi-provider sign-in (testing environment: direct statements, no migration files).
+-- users.discord_id is the internal account key (a Discord ID for Discord-created accounts, "u<hex>" otherwise).
+CREATE TABLE IF NOT EXISTS user_identities (id INTEGER PRIMARY KEY AUTOINCREMENT, user_id TEXT NOT NULL REFERENCES users(discord_id) ON DELETE CASCADE, provider TEXT NOT NULL CHECK(provider IN('discord','google','facebook')), provider_user_id TEXT NOT NULL, email TEXT, email_verified INTEGER NOT NULL DEFAULT 0 CHECK(email_verified IN(0,1)), linked_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now')), UNIQUE(provider,provider_user_id), UNIQUE(user_id,provider));
+CREATE INDEX IF NOT EXISTS identities_user ON user_identities(user_id);
+INSERT OR IGNORE INTO user_identities(user_id,provider,provider_user_id) SELECT discord_id,'discord',discord_id FROM users WHERE discord_id NOT GLOB '*[^0-9]*' AND length(discord_id) BETWEEN 15 AND 22;

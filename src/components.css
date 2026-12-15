@@ -485,3 +485,19 @@ dialog.post-modal #dialog-content{flex:1 1 auto;min-height:0;overflow-y:auto;ove
 @media(min-width:860px) and (pointer:coarse){
   .login-portal{font-size:clamp(19px,.55vw + 13px,22px)}
 }
+
+/* ============ account settings: linked sign-in providers ============ */
+.identity-list{margin:1rem 0;padding:0;list-style:none;display:grid;gap:.75rem}
+.identity-row{display:flex;flex-wrap:wrap;align-items:center;gap:.875rem;padding:.875rem 1rem;border:1px solid var(--border);border-radius:.65rem;background:rgb(255 255 255 / .03)}
+.identity-icon svg{display:block;width:1.75rem;height:1.75rem}
+.identity-main{flex:1 1 12rem;min-width:0;display:flex;flex-direction:column;gap:.2rem}
+.identity-main small{color:var(--soft);overflow-wrap:anywhere}
+.identity-main .help{margin:.25rem 0 0}
+.identity-badge{align-self:flex-start;font-size:.75rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+.identity-badge.ok{color:#86efac}
+.identity-badge.muted{color:var(--muted)}
+.identity-action{flex:0 0 auto}
+.identity-action button[disabled]{opacity:.45;cursor:not-allowed}
+.identity-confirm{max-width:22rem;padding:.75rem;border:1px solid rgb(250 204 21 / .35);border-radius:.55rem;background:rgb(250 204 21 / .06)}
+.identity-confirm p{margin:0 0 .6rem;font-size:.9rem;color:var(--soft)}
+@media(max-width:34rem){.identity-action{flex:1 1 100%}.identity-action button{width:100%}}
