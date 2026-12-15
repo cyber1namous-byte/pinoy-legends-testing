@@ -422,13 +422,20 @@ dialog .team-card .button{@apply mt-3.5;}
 .pin-excerpt{margin:0 0 1rem;color:var(--soft);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden;overflow-wrap:anywhere}
 .pin-cta{display:inline-block;font-size:.875rem;font-weight:800;color:var(--yellow);transition:transform .15s ease}
 @media (hover:hover){.pin-card:hover{filter:brightness(1.08)}.pin-card:hover .pin-cta{transform:translateX(3px)}}
-.kind-badge{display:inline-flex;align-items:center;gap:.375rem;font-size:.75rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;line-height:1;color:var(--soft);white-space:nowrap}
+.kind-badge{font-size:.75rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;line-height:1;color:var(--soft);white-space:nowrap}
 .kind-badge.official{color:#93c5fd}
 .kind-badge.developer{color:var(--yellow)}
-.kind-icon{flex:none;width:16px;height:16px;background:none}
 .post-modal-body h2{margin-top:.25rem;overflow-wrap:anywhere}
 html.modal-open{overflow:hidden}
 dialog.post-modal[open]{display:flex;flex-direction:column;padding:0;overflow:hidden}
 dialog.post-modal .dialog-top{flex:none;margin:0;padding:.75rem .75rem .5rem;border-bottom:1px solid var(--border);background:var(--card)}
 dialog.post-modal #dialog-content{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:1.25rem}
 @media (min-width:40rem){dialog.post-modal #dialog-content{padding:1.75rem}}
+
+.role-badge{display:inline-flex;align-items:center;gap:.375rem;vertical-align:middle;max-width:100%}
+.role-badge .role-name{min-width:0}
+.kind-icon{flex:none;width:clamp(14px,1.1em,18px);height:clamp(14px,1.1em,18px);background:none;display:inline-block;vertical-align:middle}
+.pl-role{display:inline-flex;align-items:center;gap:.375rem}
+.chip{display:inline-flex;align-items:center;gap:.375rem}
+.tile strong .kind-icon{display:inline-block;margin-left:.375rem}
+.admin-menu .kind-icon,.row-help .kind-icon{margin-left:.125rem}
