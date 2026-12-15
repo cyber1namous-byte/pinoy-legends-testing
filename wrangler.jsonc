@@ -1,0 +1,35 @@
+{
+  "name": "pinoylegends-testing",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": true,
+  "keep_vars": true,
+  "build": { "command": "npm run build" },
+  "assets": {
+    "directory": "./site",
+    "binding": "ASSETS",
+    "run_worker_first": true,
+    "html_handling": "none"
+  },
+  "vars": {
+    "DISCORD_CLIENT_ID": "",
+    "DISCORD_CLIENT_SECRET": "",
+    "DISCORD_REDIRECT_URI": "",
+    "OWNER_DISCORD_ID": "",
+    "SESSION_SECRET": "",
+    "TURNSTILE_SITE_KEY": ""
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "pinoylegends-testing",
+      "database_id": ""
+    }
+  ],
+  // "r2_buckets": [
+  //   {
+  //     "binding": "IMAGES",
+  //     "bucket_name": "pinoy-legends-assets"
+  //   }
+  // ]
+}
