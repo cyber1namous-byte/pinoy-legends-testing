@@ -3,6 +3,7 @@ import {api,teamAvatar} from './api.js';
 import {uploadRoute} from './uploads.js';
 import {loadMaintenance,phaseOf} from './maintenance.js';
 import {googleRoute} from './google_login.js';
+import {facebookRoute} from './facebook_login.js';
 import {accountRoute} from './account.js';
 const pages={'/':'index.html','/index.html':'index.html','/news':'news.html','/news.html':'news.html','/heroes':'heroes.html','/heroes.html':'heroes.html','/creators':'creators.html','/creators.html':'creators.html','/staff':'staff.html','/staff.html':'staff.html','/contact':'contact.html','/contact.html':'contact.html','/login':'login.html','/login.html':'login.html','/profile':'profile.html','/profile.html':'profile.html','/settings':'settings.html','/settings.html':'settings.html','/legal/terms':'legal/terms.html','/legal/terms.html':'legal/terms.html','/legal/privacy':'legal/privacy.html','/legal/privacy.html':'legal/privacy.html','/admin':'admin/index.html','/admin/':'admin/index.html','/admin/index.html':'admin/index.html'};
 const mime={html:'text/html; charset=utf-8',css:'text/css; charset=utf-8',js:'text/javascript; charset=utf-8',webp:'image/webp',svg:'image/svg+xml',ico:'image/x-icon'};
@@ -27,6 +28,7 @@ async function route(request,env,ctx){const url=new URL(request.url),path=url.pa
   const open=path.startsWith('/auth/')||path==='/login'||path==='/login.html'||path==='/admin'||path.startsWith('/admin/')||(path.startsWith('/api/')&&path!=='/api/feedback'&&path!=='/api/turnstile')||/^\/(css|js|assets)\//.test(path)||path.startsWith('/media/')||path==='/avatar'||/^\/legal\/(terms|privacy)(\.html)?$/.test(path);
   if(!open){if(!['GET','HEAD'].includes(request.method))fail(503,'The website is under maintenance. Please try again later.');return maintenancePage(request,env,maint);}
  }
+ if(path.startsWith('/auth/facebook/'))return facebookRoute(request,env,path);
  if(path.startsWith('/auth/google/'))return googleRoute(request,env,path);
  if(path.startsWith('/auth/'))return authRoute(request,env,path);
  if(path.startsWith('/api/account/'))return accountRoute(request,env,path);

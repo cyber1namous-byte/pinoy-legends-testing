@@ -2,14 +2,14 @@
 import {body, checkOrigin, fail, identity, json, rate} from './auth.js';
 import {PROVIDERS, loadIdentities, unlinkIdentity} from './identities.js';
 import {googleConfigured} from './google_login.js';
+import {facebookConfigured} from './facebook_login.js';
 
 async function summary(env, user) {
   const identities = await loadIdentities(env, user.discord_id);
   const count = identities.length;
   const providers = PROVIDERS.map(p => {
     const row = identities.find(i => i.provider === p);
-    const out = {provider: p, linked: !!row, available: p === 'discord' || (p === 'google' && googleConfigured(env))};
-    if (p === 'facebook') out.upcoming = true;
+    const out = {provider: p, linked: !!row, available: p === 'discord' || (p === 'google' && googleConfigured(env)) || (p === 'facebook' && facebookConfigured(env))};
     if (row) {
       out.linked_at = row.linked_at;
       if (row.email) out.email = row.email;
@@ -34,7 +34,7 @@ export async function accountRoute(request, env, path) {
     checkOrigin(request);
     await rate(request, env, 'unlink', 20, 600);
     const b = await body(request);
-    if (!PROVIDERS.includes(b.provider) || b.provider === 'facebook') fail(400, 'Choose Discord or Google to unlink.');
+    if (!PROVIDERS.includes(b.provider)) fail(400, 'Choose Discord, Google or Facebook to unlink.');
     await unlinkIdentity(env, user, b.provider);
     return json({ok: true, ...await summary(env, {...user, discord_id: (await currentKey(env, user)) })});
   }
