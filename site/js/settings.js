@@ -1,4 +1,4 @@
-/* Account Settings: linked sign-in providers (Discord, Google; Facebook is Phase 2).
+/* Account Settings: linked sign-in providers (Discord, Google; Facebook).
    All rules are enforced by the Worker; the buttons here only mirror them. */
 import {$, esc, request, notice} from '/js/app.js';
 
@@ -12,6 +12,14 @@ const MESSAGES = {
   google_in_use: 'That Google account is already linked to a different Pinoy Legends account, so it cannot be linked here.',
   google_has_other: 'Your account already has a Google account linked. Unlink it first to connect a different one.',
   google_session: 'Your session changed while linking. Please try again.',
+  facebook_unavailable: 'Facebook linking is not available right now.',
+  facebook_cancelled: 'Facebook linking was cancelled. Nothing was changed.',
+  facebook_state: 'The Facebook link request expired or could not be verified. Please try again.',
+  facebook_failed: 'Facebook could not complete the link. Please try again.',
+  facebook_in_use: 'That Facebook account is already linked to a different Pinoy Legends account, so it cannot be linked here.',
+  facebook_has_other: 'Your account already has a Facebook account linked. Unlink it first to connect a different one.',
+  facebook_session: 'Your session changed while linking. Please try again.',
+  facebook_linked: 'Facebook is now linked to your account.',
   rate_limited: 'Too many attempts. Please wait a little and try again.',
   google_linked: 'Google is now linked to your account.'
 };
@@ -27,8 +35,7 @@ let data = null, confirming = null;
 function row(p) {
   const name = LABELS[p.provider];
   let status, action = '';
-  if (p.upcoming && !p.linked) status = '<span class="identity-badge muted">Coming in Phase 2</span>';
-  else if (p.linked) {
+  if (p.linked) {
     status = '<span class="identity-badge ok">Connected</span>';
     if (p.can_unlink) action = confirming === p.provider
       ? `<div class="identity-confirm" role="group" aria-label="Confirm unlinking ${name}"><p>Unlink ${name}? You will no longer be able to sign in with it. You will stay logged in now.</p><div class="actions"><button type="button" class="secondary" data-confirm-unlink="${p.provider}">Yes, unlink ${name}</button><button type="button" class="secondary" data-cancel-unlink>Cancel</button></div></div>`
@@ -78,7 +85,7 @@ document.addEventListener('click', async e => {
   if ('cancelUnlink' in t.dataset) { const p = confirming; confirming = null; render(); $(`[data-unlink="${p}"]`)?.focus(); return; }
   t.disabled = true;
   try {
-    if (t.dataset.link === 'google') { const {url} = await request('/auth/google/link', {method: 'POST', body: {}}); location.assign(url); return; }
+    if (['google', 'facebook'].includes(t.dataset.link)) { const {url} = await request(`/auth/${t.dataset.link}/link`, {method: 'POST', body: {}}); location.assign(url); return; }
     if (t.dataset.confirmUnlink) {
       const provider = t.dataset.confirmUnlink;
       data = await request('/api/account/unlink', {method: 'POST', body: {provider}});
