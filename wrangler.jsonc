@@ -14,19 +14,7 @@
     "run_worker_first": true,
     "html_handling": "none"
   },
-  "vars": {
-    "DISCORD_CLIENT_ID": "",
-    "DISCORD_CLIENT_SECRET": "",
-    "DISCORD_REDIRECT_URI": "",
-    "GOOGLE_CLIENT_ID": "",
-    "GOOGLE_CLIENT_SECRET": "",
-    "GOOGLE_REDIRECT_URI": "",
-    "OWNER_DISCORD_ID": "",
-    "SESSION_SECRET": "",
-    "TURNSTILE_SITE_KEY": ""
-    // Facebook: FACEBOOK_APP_ID, FACEBOOK_APP_SECRET and FACEBOOK_REDIRECT_URI are Worker secrets
-    // (npx wrangler secret put NAME). Do not list them here, or the empty value will clash with the secret.
-  },
+  // Variables and secrets are set in the Cloudflare dashboard. No "vars" block here, so deploys do not blank them.
   "d1_databases": [
     {
       "binding": "DB",
