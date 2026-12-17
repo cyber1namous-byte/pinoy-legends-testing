@@ -26,6 +26,17 @@ export function facebookConfigured(env) {
 }
 const redirectOk = (env, url) => env.FACEBOOK_REDIRECT_URI === url.origin + '/auth/facebook/callback';
 
+// Logs which checks fail (names only, never values). View with: npx wrangler tail
+function logSetup(env, url) {
+  const failed = [
+    !configured(env) && 'Discord base setup (incl. SESSION_SECRET)',
+    !/^\d{5,32}$/.test(env.FACEBOOK_APP_ID || '') && 'FACEBOOK_APP_ID',
+    !env.FACEBOOK_APP_SECRET && 'FACEBOOK_APP_SECRET',
+    !redirectOk(env, url) && 'FACEBOOK_REDIRECT_URI (expected ' + url.origin + '/auth/facebook/callback)'
+  ].filter(Boolean);
+  if (failed.length) console.log('Facebook setup failed:', failed.join(', '));
+}
+
 const setState = async (env, data) => { const p = b64u(enc.encode(JSON.stringify(data))); return `${COOKIE}=${p}.${await hmac(env.SESSION_SECRET, 'f:' + p)}; HttpOnly; Secure; SameSite=Lax; Path=/auth/facebook; Max-Age=${STATE_TTL}`; };
 const clearState = `${COOKIE}=; HttpOnly; Secure; SameSite=Lax; Path=/auth/facebook; Max-Age=0`;
 async function readState(request, env) {
@@ -128,6 +139,7 @@ async function callback(request, env, url) {
 
 export async function facebookRoute(request, env, path) {
   const url = new URL(request.url);
+  logSetup(env, url);
   if (path === '/auth/facebook/callback') return callback(request, env, url);
 
   if (path === '/auth/facebook/login') {
